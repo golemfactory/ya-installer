@@ -7,7 +7,7 @@ GOLEM_ACCEPT_TOS="${GOLEM_ACCEPT_TOS:-no}"
 BATCH_MODE="${BATCH_MODE:-no}"
 
 YA_INSTALLER_VARIANT="${YA_INSTALLER_VARIANT:-requestor}"
-YA_INSTALLER_CORE="${YA_INSTALLER_CORE:-v0.18.1}"
+YA_INSTALLER_CORE="${YA_INSTALLER_CORE:-v0.18.2}"
 
 # keep: leave WASI untouched; remove: delete its descriptor; version: install WASI.
 YA_INSTALLER_WASI=${YA_INSTALLER_WASI:-remove}
