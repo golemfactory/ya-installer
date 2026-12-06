@@ -6,19 +6,40 @@ on:
       release:
         description: 'Yagna release tag (for example v0.17.7)'
         required: true
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
 jobs:
   update:
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: |
+      - name: Generate installers
+        env:
+          RELEASE: ${{ inputs.release }}
+        run: |
+          python gen.py "$RELEASE"
           cp setup-kvm.sh dist/
-          python gen.py "${{ inputs.release }}"
-      - name: Deploy
-        uses: peaceiris/actions-gh-pages@v3
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./dist
+          path: ./dist
+
+  deploy:
+    needs: update
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
