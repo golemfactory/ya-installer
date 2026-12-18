@@ -9,13 +9,13 @@ BATCH_MODE="${BATCH_MODE:-no}"
 ## @@BEGIN_SELECT_VERSION@@
 
 YA_INSTALLER_VARIANT="${YA_INSTALLER_VARIANT:-provider}"
-YA_INSTALLER_CORE="${YA_INSTALLER_CORE:-v0.4.1}"
+YA_INSTALLER_CORE="${YA_INSTALLER_CORE:-v0.16.4}"
 
 ## @@END_SELECT_VERSION@@
 
 # keep: leave WASI untouched; remove: delete its descriptor; version: install WASI.
 YA_INSTALLER_WASI=${YA_INSTALLER_WASI:-remove}
-YA_INSTALLER_VM=${YA_INSTALLER_VM:-v0.4.2}
+YA_INSTALLER_VM=${YA_INSTALLER_VM:-v0.5.4}
 
 version_name() {
     local name
